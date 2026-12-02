@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồn Quê - Khám Phá Ẩm Thực Việt Nam</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --nen-kem: #FAF6F0;
+            --nen-the: #FFFDF9;
+            --chu-dam: #3E2F26;
+            --chu-nhat: #6E5D52;
+            --mau-gom: #B85D3B;
+            --mau-la: #5C715E;
+            --vien-am: #E6DDD0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--nen-kem);
+            color: var(--chu-dam);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            line-height: 1.75;
+            font-size: 16px;
+        }
+
+        h1, h2, h3, .thuong-hieu {
+            font-family: 'Playfair Display', serif;
+            color: var(--chu-dam);
+        }
+
+        nav {
+            background-color: rgba(250, 246, 240, 0.96);
+            border-bottom: 1px solid var(--vien-am);
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .thuong-hieu {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--mau-gom);
+            text-decoration: none;
+        }
+
+        .menu-dieu-huong {
+            list-style: none;
+            display: flex;
+            gap: 26px;
+        }
+
+        .menu-dieu-huong a {
+            text-decoration: none;
+            color: var(--chu-dam);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .menu-dieu-huong a:hover {
+            color: var(--mau-gom);
+        }
+
+        header {
+            background: linear-gradient(rgba(42, 29, 21, 0.55), rgba(42, 29, 21, 0.62)),
+                        url('https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: #FFFDF9;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        header h1 {
+            color: #FFFDF9;
+            font-size: 3.2rem;
+            margin-bottom: 16px;
+        }
+
+        header p {
+            max-width: 720px;
+            margin: 0 auto 30px;
+            font-size: 1.08rem;
+            color: #F4ECE1;
+            font-weight: 300;
+        }
+
+        .nut-chinh {
+            display: inline-block;
+            background-color: var(--mau-gom);
+            color: #FFFDF9;
+            padding: 13px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .khung-noi-dung {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 72px 24px;
+        }
+
+        .tieu-de-muc {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .nhan-phu {
+            display: block;
+            color: var(--mau-gom);
+            font-size: 0.84rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .tieu-de-muc h2 {
+            font-size: 2.3rem;
+            margin-bottom: 12px;
+        }
+
+        .mo-ta-muc {
+            color: var(--chu-nhat);
+            font-size: 0.95rem;
+            margin-top: 12px;
+        }
+
+        .duong-ke {
+            width: 64px;
+            height: 2px;
+            background-color: var(--mau-gom);
+            margin: 0 auto;
+        }
+
+        .luoi-gioi-thieu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .anh-gioi-thieu img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .noi-dung-gioi-thieu h3 {
+            font-size: 1.75rem;
+            margin-bottom: 14px;
+        }
+
+        .noi-dung-gioi-thieu p {
+            color: var(--chu-nhat);
+            margin-bottom: 14px;
+        }
+
+        .danh-sach-diem-nhan {
+            list-style: none;
+            margin-top: 14px;
+        }
+
+        .danh-sach-diem-nhan li {
+            padding: 6px 0;
+            font-weight: 500;
+        }
+
+        .danh-sach-diem-nhan li::before {
+            content: "✦ ";
+            color: var(--mau-gom);
+            margin-right: 6px;
+        }
+
+        .luoi-mon-an {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .the-mon-an {
+            background-color: var(--nen-the);
+            border: 1px solid var(--vien-am);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .the-mon-an:hover {
+            transform: translateY(-4px);
+            border-color: var(--mau-gom);
+        }
+
+        .the-mon-an img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background-color: #EFE8DD;
+        }
+
+        .than-the-mon {
+            padding: 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nhan-vung {
+            align-self: flex-start;
+            background-color: #EFE8DD;
+            color: var(--mau-la);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .than-the-mon h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .than-the-mon p {
+            color: var(--chu-nhat);
+            font-size: 0.94rem;
+            margin-bottom: 14px;
+            flex: 1;
+        }
+
+        .ghi-chu-thuong-thuc {
+            border-top: 1px dashed var(--vien-am);
+            padding-top: 12px;
+            font-size: 0.86rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .xem-chi-tiet-text {
+            color: var(--mau-gom);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .muc-nen-am {
+            background-color: #F3ECE1;
+            border-top: 1px solid var(--vien-am);
+            border-bottom: 1px solid var(--vien-am);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--nen-the);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 18px 22px;
+            text-align: left;
+            border-bottom: 1px solid var(--vien-am);
+        }
+
+        th {
+            background-color: var(--mau-gom);
+            color: #FFFDF9;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.08rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .luoi-qua-vat {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+            gap: 24px;
+        }
+
+        .the-qua-vat {
+            background-color: var(--nen-the);
+            border: 1px solid var(--vien-am);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .the-qua-vat:hover {
+            transform: translateY(-4px);
+            border-color: var(--mau-gom);
+        }
+
+        .the-qua-vat img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+            background-color: #EFE8DD;
+        }
+
+        .noi-dung-qua-vat {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .the-qua-vat h3 {
+            font-size: 1.28rem;
+            margin-bottom: 8px;
+            color: var(--mau-gom);
+        }
+
+        .the-qua-vat p {
+            color: var(--chu-nhat);
+            font-size: 0.93rem;
+            flex: 1;
+            margin-bottom: 12px;
+        }
+
+        /* Khung chi tiết món ăn */
+        .lop-phu-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(34, 24, 18, 0.7);
+            z-index: 999;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .lop-phu-modal.mo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hop-chi-tiet {
+            background: var(--nen-the);
+            border: 1px solid var(--vien-am);
+            border-radius: 16px;
+            max-width: 680px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .nut-dong {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #FFFDF9;
+            color: var(--chu-dam);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        .anh-chi-tiet {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .noi-dung-chi-tiet {
+            padding: 24px 28px 28px;
+        }
+
+        .noi-dung-chi-tiet h3 {
+            font-size: 1.8rem;
+            margin: 8px 0 12px;
+        }
+
+        .noi-dung-chi-tiet p {
+            color: var(--chu-nhat);
+            margin-bottom: 16px;
+        }
+
+        .box-goi-y {
+            background: var(--nen-kem);
+            border: 1px solid var(--vien-am);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 0.94rem;
+        }
+
+        .khung-bieu-mau {
+            max-width: 680px;
+            margin: 0 auto;
+            background-color: var(--nen-the);
+            padding: 36px;
+            border-radius: 14px;
+            border: 1px solid var(--vien-am);
+        }
+
+        .nhom-nhap {
+            margin-bottom: 18px;
+        }
+
+        .nhom-nhap label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .nhom-nhap input,
+        .nhom-nhap select,
+        .nhom-nhap textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--vien-am);
+            border-radius: 8px;
+            background-color: var(--nen-kem);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--chu-dam);
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background-color: var(--mau-gom);
+            color: #FFFDF9;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #2E221B;
+            color: #D8CEC2;
+            text-align: center;
+            padding: 36px 20px;
+            font-size: 0.92rem;
+        }
+
+        footer strong {
+            color: #FFFDF9;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+        }
+
+        @media (max-width: 820px) {
+            .luoi-gioi-thieu {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 2.35rem;
+            }
+            .menu-dieu-huong {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="thuong-hieu">Hồn Quê</a>
+        <ul class="menu-dieu-huong">
+            <li><a href="#gioi-thieu">Câu chuyện</a></li>
+            <li><a href="#mon-an">Món ngon đặc trưng</a></li>
+            <li><a href="#ba-mien">Ba miền hương vị</a></li>
+            <li><a href="#qua-vat">Quà vặt &amp; Tráng miệng</a></li>
+            <li><a href="#chia-se">Chia sẻ</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Hồn Quê Trong Từng Món Ăn</h1>
+        <p>Hành trình khám phá ẩm thực Việt Nam từ những gánh hàng rong buổi sớm, mâm cơm gia đình ấm áp đến nét tinh hoa văn hóa trải dài từ Bắc vào Nam.</p>
+        <a href="#mon-an" class="nut-chinh">Khám phá danh sách món ăn</a>
+    </header>
+
+    <section id="gioi-thieu" class="khung-noi-dung">
+        <div class="luoi-gioi-thieu">
+            <div class="anh-gioi-thieu">
+                <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=950&q=80" alt="Mâm cơm Việt Nam ấm cúng">
+            </div>
+            <div class="noi-dung-gioi-thieu">
+                <span class="nhan-phu">Văn hóa ẩm thực</span>
+                <h3>Mộc mạc, tinh tế và đong đầy nghĩa tình</h3>
+                <p>Ẩm thực Việt Nam là sự kết tinh giữa thiên nhiên trù phú và bàn tay khéo léo của con người. Món Việt chú trọng giữ trọn vị ngọt tự nhiên của nguyên liệu tươi mới.</p>
+                <p>Từ bát nước mắm chanh tỏi ớt pha khéo, đĩa rau sống xanh mướt đến nồi canh chua thanh mát, tất cả tạo nên sự cân bằng hài hòa.</p>
+                <ul class="danh-sach-diem-nhan">
+                    <li>Hài hòa đủ năm vị: chua, cay, mặn, ngọt, đắng</li>
+                    <li>Đa dạng rau thơm, gia vị thảo mộc thanh nhẹ</li>
+                    <li>Mâm cơm chung gắn kết các thế hệ gia đình</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="mon-an" class="khung-noi-dung" style="padding-top: 10px;">
+        <div class="tieu-de-muc">
+            <span class="nhan-phu">Đặc sản trứ danh</span>
+            <h2>Sáu Món Ngon Tiêu Biểu</h2>
+            <div class="duong-ke"></div>
+            <p class="mo-ta-muc">Bấm vào từng món ăn để xem chi tiết.</p>
+        </div>
+
+        <div class="luoi-mon-an">
+            <article class="the-mon-an" data-cach-an="Nóng hổi vào buổi sáng, thêm chút chanh, ớt và quẩy giòn.">
+                <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=850&q=80" alt="Phở Bò Hà Nội">
+                <div class="than-the-mon">
+                    <span class="nhan-vung">Miền Bắc • Hà Nội</span>
+                    <h3>Phở Bò Truyền Thống</h3>
+                    <p>Nước dùng trong veo, ngọt thanh ninh từ xương ống cùng quế, hồi, thảo quả, gừng nướng và hành khô, ăn kèm bánh phở mềm, thịt bò và hành lá.</p>
+                    <div class="ghi-chu-thuong-thuc">
+                        <span>Buổi sáng ấm nóng</span>
+                        <span class="xem-chi-tiet-text">Xem chi tiết &rarr;</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="the-mon-an" data-cach-an="Ăn ngay khi bánh vừa nướng giòn, chấm thêm nước sốt hoặc tương ớt.">
+                <img src="https://images.unsplash.com/photo-1562967916-eb82221dfb92?auto=format&fit=crop&w=850&q=80" alt="Bánh Mì Việt Nam">
+                <div class="than-the-mon">
+                    <span class="nhan-vung">Khắp ba miền • Đường phố</span>
+                    <h3>Bánh Mì Thập Cẩm Giòn Rụm</h3>
+                    <p>Vỏ bánh mì mỏng, vàng ươm và giòn tan ôm trọn phần nhân gồm pa-tê béo mịn, chả lụa, thịt nguội, đồ chua giòn ngọt, dưa leo và ngò rí.</p>
+                    <div class="ghi-chu-thuong-thuc">
+                        <span>Ăn sáng &amp; ăn nhẹ</span>
+                        <span class="xem-chi-tiet-text">Xem chi tiết &rarr;</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="the-mon-an" data-cach-an="Chấm tương đậu phộng xay nhuyễn rang thơm hoặc nước mắm chua ngọt.">
+                <img src="https://images.unsplash.com/photo-1548943487-a2e4e43b4853?auto=format&fit=crop&w=850&q=80" alt="Gỏi Cuốn Tôm Thịt">
+                <div class="than-the-mon">
+                    <span class="nhan-vung">Miền Nam • Sài Gòn</span>
+                    <h3>Gỏi Cuốn Tôm Thịt</h3>
+                    <p>Bánh tráng dẻo mềm cuộn tôm tươi, thịt ba chỉ luộc thái mỏng, bún tươi, xà lách và rau thơm xanh mát, thanh nhẹ không ngán.</p>
+                    <div class="ghi-chu-thuong-thuc">
+                        <span>Thanh mát nhẹ bụng</span>
+                        <span class="xem-chi-tiet-text">Xem chi tiết &rarr;</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="the-mon-an" data-cach-an="Ăn nóng cùng bắp chuối bào, giá đỗ, rau thơm và vắt thêm chanh.">
+                <img src="https://images.unsplash.com/photo-1576577445504-6af96477db52?auto=format&fit=crop&w=850&q=80" alt="Bún Bò Huế">
+                <div class="than-the-mon">
+                    <span class="nhan-vung">Miền Trung • Huế</span>
+                    <h3>Bún Bò Huế Đậm Đà</h3>
+                    <p>Nổi bật với hương sả thơm nồng, vị cay dịu của sa tế, vị ngọt sâu của nước hầm xương và mắm ruốc Huế, đi kèm bắp bò, giò heo và chả cua.</p>
+                    <div class="ghi-chu-thuong-thuc">
+                        <span>Cay nồng xứ Huế</span>
+                        <span class="xem-chi-tiet-text">Xem chi tiết &rarr;</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="the-mon-an" data-cach-an="Rưới nước mắm pha kẹo tỏi ớt và ăn kèm chén canh rong biển.">
+                <img src="https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?auto=format&fit=crop&w=850&q=80" alt="Cơm Tấm Sườn Bì Chả">
+                <div class="than-the-mon">
+                    <span class="nhan-vung">Miền Nam • Sài Gòn</span>
+                    <h3>Cơm Tấm Sườn Bì Chả</h3>
+                    <p>Hạt tấm tơi xốp ăn cùng sườn cốt lết nướng mật ong thơm lừng, bì thính dai bùi, chả trứng hấp mềm mịn và dưa leo, cà chua tươi mát.</p>
+                    <div class="ghi-chu-thuong-thuc">
+                        <span>Đậm đà hạt tấm</span>
+                        <span class="xem-chi-tiet-text">Xem chi tiết &rarr;</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="the-mon-an" data-cach-an="Gắp bún và rau sống chấm nước dùng ấm nóng, thêm nem rán giòn.">
+                <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=850&q=80" alt="Bún Chả Hà Nội">
+                <div class="than-the-mon">
+                    <span class="nhan-vung">Miền Bắc • Hà Nội</span>
+                    <h3>Bún Chả Than Hoa</h3>
+                    <p>Chả miếng và chả viên nướng trên than hoa thơm nức, thả vào bát nước dùng chua ngọt thanh nhẹ cùng đu đủ xanh giòn sần sật và bún trắng.</p>
+                    <div class="ghi-chu-thuong-thuc">
+                        <span>Bữa trưa Hà Thành</span>
+                        <span class="xem-chi-tiet-text">Xem chi tiết &rarr;</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="ba-mien" class="muc-nen-am">
+        <div class="khung-noi-dung">
+            <div class="tieu-de-muc">
+                <span class="nhan-phu">Bản đồ vị giác</span>
+                <h2>So Sánh Nét Đặc Trưng Ba Miền</h2>
+                <div class="duong-ke"></div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vùng miền</th>
+                        <th>Đặc điểm khẩu vị</th>
+                        <th>Một số món ăn quen thuộc</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Miền Bắc</strong></td>
+                        <td>Thanh nhẹ, tinh tế, vị mặn ngọt hài hòa, ít cay gắt.</td>
+                        <td>Phở bò, Bún chả, Bánh cuốn, Chả cá Lã Vọng, Bún thang.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Miền Trung</strong></td>
+                        <td>Đậm đà, cay nồng, màu sắc rực rỡ, nhiều gia vị và mắm đặc trưng.</td>
+                        <td>Bún bò Huế, Mì Quảng, Cao lầu, Bánh bèo, Nem lụi.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Miền Nam</strong></td>
+                        <td>Phóng khoáng, thiên về vị ngọt thanh, béo nước cốt dừa và rau đồng.</td>
+                        <td>Cơm tấm, Gỏi cuốn, Hủ tiếu, Bánh xèo Nam Bộ, Lẩu mắm.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="qua-vat" class="khung-noi-dung">
+        <div class="tieu-de-muc">
+            <span class="nhan-phu">Góc ngọt ngào</span>
+            <h2>Quà Vặt &amp; Món Tráng Miệng</h2>
+            <div class="duong-ke"></div>
+            <p class="mo-ta-muc">Bấm vào từng món để xem chi tiết.</p>
+        </div>
+
+        <div class="luoi-qua-vat">
+            <article class="the-qua-vat" data-vung="Món ngọt truyền thống" data-cach-an="Trộn đều với đá bào mát lạnh vào buổi trưa hoặc chiều nắng.">
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80" alt="Chè Ba Màu và Chè Bưởi">
+                <div class="noi-dung-qua-vat">
+                    <h3>Chè Ba Màu &amp; Chè Bưởi</h3>
+                    <p>Mát lành, bùi béo từ đậu xanh, đậu đỏ, cùi bưởi giòn sần sật, thạch lá dứa và nước cốt dừa chan thêm đá bào.</p>
+                    <span class="xem-chi-tiet-text">Xem chi tiết &rarr;</span>
+                </div>
+            </article>
+
+            <article class="the-qua-vat" data-vung="Quà vặt quen thuộc" data-cach-an="Úp ra đĩa nhỏ, thêm đá bào và rưới chút cà phê đen hoặc nước cốt dừa.">
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80" alt="Bánh Flan Caramen">
+                <div class="noi-dung-qua-vat">
+                    <h3>Bánh Flan (Caramen)</h3>
+                    <p>Thạch trứng sữa mềm mịn tan ngay đầu lưỡi, quyện cùng lớp đường thắng màu cánh gián hơi đắng nhẹ và hương thơm dịu.</p>
+                    <span class="xem-chi-tiet-text">Xem chi tiết &rarr;</span>
+                </div>
+            </article>
+
+            <article class="the-qua-vat" data-vung="Bữa sáng thân thuộc" data-cach-an="Ăn nóng vào buổi sáng, có thể thêm chả lụa hoặc ruốc bông.">
+                <img src="https://images.unsplash.com/photo-1626804475297-41608ea09aeb?auto=format&fit=crop&w=800&q=80" alt="Xôi Xéo và Xôi Khúc">
+                <div class="noi-dung-qua-vat">
+                    <h3>Xôi Xéo &amp; Xôi Khúc</h3>
+                    <p>Gạo nếp dẻo thơm nấu cùng đỗ xanh đồ tơi, rắc thêm hành phi vàng giòn, mang đến bữa sáng chắc bụng và thân thuộc.</p>
+                    <span class="xem-chi-tiet-text">Xem chi tiết &rarr;</span>
+                </div>
+            </article>
+
+            <article class="the-qua-vat" data-vung="Đồ uống đặc trưng" data-cach-an="Khuấy nhẹ để lớp kem trứng béo mịn hòa quyện với cà phê ấm nóng.">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Cà Phê Trứng và Cà Phê Sữa">
+                <div class="noi-dung-qua-vat">
+                    <h3>Cà Phê Trứng &amp; Cà Phê Sữa</h3>
+                    <p>Hương cà phê rang xay đậm đà hòa quyện cùng lớp kem trứng béo mịn hoặc sữa đặc ngọt ngào, nét chấm phá thú vị của đời sống Việt.</p>
+                    <span class="xem-chi-tiet-text">Xem chi tiết &rarr;</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="chia-se" class="muc-nen-am">
+        <div class="khung-noi-dung">
+            <div class="tieu-de-muc">
+                <span class="nhan-phu">Lưu giữ hương vị</span>
+                <h2>Chia Sẻ Món Ngon Của Bạn</h2>
+                <div class="duong-ke"></div>
+            </div>
+
+            <div class="khung-bieu-mau">
+                <form onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã chia sẻ món ăn yêu thích!'); this.reset();">
+                    <div class="nhom-nhap">
+                        <label for="ten-nguoi-gui">Họ và tên</label>
+                        <input type="text" id="ten-nguoi-gui" placeholder="Nhập tên của bạn..." required>
+                    </div>
+                    <div class="nhom-nhap">
+                        <label for="chon-vung-mien">Vùng miền bạn thích nhất</label>
+                        <select id="chon-vung-mien">
+                            <option value="bac">Miền Bắc</option>
+                            <option value="trung">Miền Trung</option>
+                            <option value="nam">Miền Nam</option>
+                        </select>
+                    </div>
+                    <div class="nhom-nhap">
+                        <label for="mon-yeu-thich">Món ăn yêu thích &amp; kỷ niệm gắn liền</label>
+                        <textarea id="mon-yeu-thich" rows="4" placeholder="Kể về món ăn bạn thích nhất..." required></textarea>
+                    </div>
+                    <button type="submit">Gửi chia sẻ</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Hồn Quê — Ẩm Thực Việt Nam</strong></p>
+        <p style="margin-top: 8px;">Trang web thực hành môn Tin học • Thiết kế bằng HTML, CSS &amp; JavaScript</p>
+    </footer>
+
+    <!-- Cửa sổ chi tiết món ăn -->
+    <div id="modalMon" class="lop-phu-modal">
+        <div class="hop-chi-tiet">
+            <button type="button" id="nutDongModal" class="nut-dong" aria-label="Đóng">&times;</button>
+            <img id="chiTietAnh" class="anh-chi-tiet" src="" alt="">
+            <div class="noi-dung-chi-tiet">
+                <span id="chiTietVung" class="nhan-vung"></span>
+                <h3 id="chiTietTen"></h3>
+                <p id="chiTietMoTa"></p>
+                <div class="box-goi-y">
+                    <strong>Cách thưởng thức:</strong> <span id="chiTietCachAn"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var modal = document.getElementById("modalMon");
+            var nutDong = document.getElementById("nutDongModal");
+            var cacTheMon = document.querySelectorAll(".the-mon-an, .the-qua-vat");
+
+            for (var i = 0; i < cacTheMon.length; i++) {
+                cacTheMon[i].addEventListener("click", function () {
+                    var anh = this.querySelector("img");
+                    var tieuDe = this.querySelector("h3");
+                    var moTa = this.querySelector("p");
+                    var tagVung = this.querySelector(".nhan-vung");
+
+                    document.getElementById("chiTietAnh").src = anh ? anh.src : "";
+                    document.getElementById("chiTietAnh").alt = tieuDe ? tieuDe.textContent : "";
+                    document.getElementById("chiTietTen").textContent = tieuDe ? tieuDe.textContent : "";
+                    document.getElementById("chiTietMoTa").textContent = moTa ? moTa.textContent : "";
+                    document.getElementById("chiTietVung").textContent = tagVung
+                        ? tagVung.textContent
+                        : (this.getAttribute("data-vung") || "Đặc sản Việt");
+                    document.getElementById("chiTietCachAn").textContent =
+                        this.getAttribute("data-cach-an") || "Thưởng thức khi còn nóng hoặc mát tùy món.";
+
+                    modal.classList.add("mo");
+                });
+            }
+
+            nutDong.addEventListener("click", function () {
+                modal.classList.remove("mo");
+            });
+
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal) {
+                    modal.classList.remove("mo");
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
